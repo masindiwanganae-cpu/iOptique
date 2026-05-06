@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="iOptique – Professional eye care in Rylands Athlone and Delft, Cape Town. Book your eye test today." />
+  <title>iOptique | Eye Care in Cape Town</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush:    #e8c4b8;
+      --rose:     #c9847a;
+      --rose-dk:  #a05c54;
+      --sage:     #8aab96;
+      --sage-dk:  #5c8570;
+      --ivory:    #faf6f1;
+      --ivory-dk: #f0e9df;
+      --linen:    #e8ddd2;
+      --espresso: #2c1f1a;
+      --bark:     #5c3d35;
+      --muted:    #6b5048;
+      --white:    #ffffff;
+      --radius:   16px;
+      --shadow:   0 12px 48px rgba(44,31,26,.10);
+      --shadow-sm:0 4px 20px rgba(44,31,26,.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--espresso);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .skip-link {
+      position: absolute; top: -60px; left: 1rem;
+      background: var(--rose); color: var(--white);
+      padding: .5rem 1rem; border-radius: 6px;
+      font-weight: 600; z-index: 9999; transition: top .2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,246,241,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--linen);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+    }
+    .nav-logo { display: flex; align-items: center; gap: .85rem; }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--blush));
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-mark svg { width: 20px; height: 20px; fill: var(--white); }
+    .logo-words strong {
+      display: block; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--espresso);
+    }
+    .logo-words span {
+      font-size: .68rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--rose); font-weight: 500;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--bark);
+      transition: color .2s; letter-spacing: .3px;
+    }
+    .nav-links a:hover, .nav-links a:focus { color: var(--rose); outline: none; }
+    .nav-cta {
+      background: var(--espresso); color: var(--ivory);
+      padding: .55rem 1.5rem; border-radius: 50px;
+      font-size: .88rem; font-weight: 500; letter-spacing: .5px;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover, .nav-cta:focus {
+      background: var(--bark); transform: translateY(-1px);
+      outline: 2px solid var(--espresso); outline-offset: 2px;
+    }
+    .hamburger {
+      display: none; background: none; border: none;
+      cursor: pointer; padding: .4rem; flex-direction: column; gap: 5px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--espresso); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: 94vh; display: flex; align-items: center;
+      padding: 5rem 2.5rem 4rem;
+      background: var(--ivory-dk);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -150px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(232,196,184,.55) 0%, transparent 65%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -150px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(138,171,150,.25) 0%, transparent 65%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .petal {
+      position: absolute; border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      opacity: .18; pointer-events: none;
+    }
+    .petal-1 { width: 180px; height: 180px; background: var(--rose); top: 10%; left: 5%; animation: drift 18s ease-in-out infinite alternate; }
+    .petal-2 { width: 110px; height: 110px; background: var(--sage); bottom: 15%; right: 8%; animation: drift 22s ease-in-out infinite alternate-reverse; }
+    .petal-3 { width: 70px; height: 70px; background: var(--blush); top: 55%; left: 35%; animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift {
+      from { transform: translate(0,0) rotate(0deg); }
+      to   { transform: translate(18px, 22px) rotate(15deg); }
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1140px; margin: auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(201,132,122,.12); border: 1px solid rgba(201,132,122,.3);
+      color: var(--rose-dk); padding: .38rem 1rem; border-radius: 50px;
+      font-size: .75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 1.4rem; animation: riseIn .7s ease both;
+    }
+    .hero-pill::before { content: '✦'; }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.2rem); color: var(--espresso); font-weight: 500;
+      animation: riseIn .7s .1s ease both;
+    }
+    .hero h1 em { color: var(--rose); font-style: italic; }
+    .hero-sub {
+      margin-top: 1.2rem; font-size: 1.05rem; color: var(--muted); max-width: 440px;
+      animation: riseIn .7s .2s ease both;
+    }
+    .hero-actions {
+      margin-top: 2.4rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: riseIn .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--espresso); color: var(--ivory);
+      padding: .85rem 2.2rem; border-radius: 50px;
+      font-weight: 500; font-size: .97rem; letter-spacing: .4px;
+      display: inline-flex; align-items: center; gap: .5rem;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background: var(--bark); transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(44,31,26,.22);
+      outline: 2px solid var(--espresso); outline-offset: 2px;
+    }
+    .btn-outline {
+      background: transparent; color: var(--espresso);
+      padding: .85rem 2.2rem; border-radius: 50px;
+      font-weight: 500; font-size: .97rem; letter-spacing: .4px;
+      border: 1.5px solid var(--linen);
+      display: inline-flex; align-items: center; gap: .5rem;
+      transition: border-color .2s, background .2s; cursor: pointer;
+    }
+    .btn-outline:hover, .btn-outline:focus {
+      border-color: var(--rose); background: rgba(201,132,122,.06);
+      outline: 2px solid var(--rose); outline-offset: 2px;
+    }
+
+    /* hero visual */
+    .hero-visual { display: flex; justify-content: center; align-items: center; animation: riseIn .9s .2s ease both; }
+    .visual-ring {
+      width: 360px; height: 360px; border-radius: 50%;
+      background: linear-gradient(145deg, #fdf0eb, #f0e4e0);
+      border: 1.5px solid rgba(201,132,122,.25);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; box-shadow: var(--shadow);
+    }
+    .visual-ring::before {
+      content: ''; position: absolute; inset: 22px; border-radius: 50%;
+      border: 1px dashed rgba(138,171,150,.35);
+      animation: spinSlow 40s linear infinite;
+    }
+    .visual-ring::after {
+      content: ''; position: absolute; inset: 50px; border-radius: 50%;
+      border: 1px dashed rgba(201,132,122,.2);
+      animation: spinSlow 28s linear infinite reverse;
+    }
+    .visual-ring svg { width: 190px; height: 190px; position: relative; z-index: 1; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SHARED ── */
+    section { padding: 5.5rem 2.5rem; }
+    .container { max-width: 1140px; margin: auto; }
+    .sect-label {
+      display: inline-block; color: var(--sage-dk);
+      font-size: .72rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+      margin-bottom: .8rem;
+    }
+    .sect-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--espresso); font-weight: 500; margin-bottom: 1rem; }
+    .sect-sub { color: var(--muted); font-size: 1rem; max-width: 540px; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--white); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem; margin-top: 3rem;
+    }
+    .svc-card {
+      background: var(--ivory); border: 1px solid var(--linen);
+      border-radius: var(--radius); padding: 2rem 1.8rem;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative; overflow: hidden;
+    }
+    .svc-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--blush));
+      transform: scaleX(0); transform-origin: left; transition: transform .35s;
+    }
+    .svc-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: rgba(201,132,122,.3); }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--blush), rgba(201,132,122,.4));
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;
+    }
+    .svc-icon svg { width: 24px; height: 24px; fill: var(--rose-dk); }
+    .svc-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--espresso); margin-bottom: .4rem; }
+    .svc-card p { color: var(--muted); font-size: .93rem; }
+
+    /* ── WHY US ── */
+    #why { background: var(--ivory-dk); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+    .why-list { display: flex; flex-direction: column; gap: 1.6rem; }
+    .why-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .why-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rose); flex-shrink: 0; margin-top: .55rem; }
+    .why-item h4 { font-family: 'Jost', sans-serif; font-weight: 600; color: var(--espresso); margin-bottom: .2rem; font-size: 1rem; }
+    .why-item p { color: var(--muted); font-size: .93rem; }
+    .why-panel {
+      background: linear-gradient(145deg, var(--espresso), var(--bark));
+      border-radius: 24px; padding: 3.5rem 3rem;
+      position: relative; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .why-panel::before {
+      content: '✦'; position: absolute; top: -10px; right: 24px;
+      font-size: 9rem; color: rgba(232,196,184,.07); line-height: 1;
+    }
+    .why-panel blockquote {
+      position: relative; z-index: 1;
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.65rem; line-height: 1.5; color: var(--ivory);
+    }
+    .why-panel cite {
+      display: block; margin-top: 1.8rem; color: var(--blush);
+      font-style: normal; font-family: 'Jost', sans-serif; font-size: .85rem; letter-spacing: 1px;
+    }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.2rem; }
+    .stat-box {
+      background: rgba(232,196,184,.1); border: 1px solid rgba(232,196,184,.18);
+      border-radius: 14px; padding: 1.2rem; text-align: center;
+    }
+    .stat-box strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--blush); font-weight: 600; }
+    .stat-box span { font-size: .78rem; color: rgba(232,196,184,.7); }
+
+    /* ── LOCATIONS ── */
+    #locations { background: var(--white); }
+    .locs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+    .loc-card {
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--linen);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .loc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .loc-map { height: 230px; background: var(--linen); }
+    .loc-map iframe { width: 100%; height: 100%; border: none; display: block; }
+    .loc-info { background: var(--ivory-dk); padding: 1.6rem 1.8rem; }
+    .loc-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--espresso); margin-bottom: .3rem; }
+    .loc-info p { color: var(--muted); font-size: .9rem; }
+    .loc-tag {
+      display: inline-block; margin-top: .8rem;
+      background: rgba(138,171,150,.15); border: 1px solid rgba(92,133,112,.25);
+      color: var(--sage-dk); padding: .28rem .85rem; border-radius: 50px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .5px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: linear-gradient(150deg, var(--ivory-dk) 0%, #f5e8e0 100%); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; margin-top: 3rem; align-items: start; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.6rem; }
+    .c-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .c-icon {
+      min-width: 46px; height: 46px; border-radius: 13px;
+      background: rgba(201,132,122,.12); border: 1px solid rgba(201,132,122,.25);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .c-icon svg { width: 20px; height: 20px; fill: var(--rose-dk); }
+    .c-item strong { display: block; color: var(--espresso); font-weight: 600; margin-bottom: .2rem; }
+    .c-item a, .c-item span { color: var(--muted); font-size: .95rem; }
+    .c-item a:hover { color: var(--rose); }
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: #25D366; color: var(--white);
+      padding: .8rem 1.8rem; border-radius: 50px;
+      font-weight: 600; font-size: .92rem; margin-top: .5rem;
+      transition: background .2s, transform .15s;
+    }
+    .whatsapp-btn:hover, .whatsapp-btn:focus {
+      background: #1ebe5a; transform: translateY(-2px);
+      outline: 2px solid #25D366; outline-offset: 2px;
+    }
+
+    /* Form */
+    .c-form-card {
+      background: var(--white); border: 1px solid var(--linen);
+      border-radius: var(--radius); padding: 2.5rem; box-shadow: var(--shadow-sm);
+    }
+    .c-form-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--espresso); margin-bottom: 1.6rem; }
+    .fg { margin-bottom: 1.15rem; }
+    .fg label { display: block; font-size: .83rem; font-weight: 500; color: var(--bark); margin-bottom: .4rem; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; background: var(--ivory); border: 1px solid var(--linen);
+      border-radius: 10px; padding: .75rem 1rem; color: var(--espresso);
+      font-size: .94rem; font-family: 'Jost', sans-serif;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: var(--muted); opacity: .65; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px rgba(201,132,122,.12);
+    }
+    .fg select option { background: var(--white); }
+    .fg textarea { resize: vertical; min-height: 95px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      width: 100%; padding: .9rem; border-radius: 50px;
+      background: var(--espresso); color: var(--ivory);
+      font-weight: 500; font-size: .97rem; letter-spacing: .5px;
+      border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+      transition: background .2s, transform .15s, box-shadow .2s; margin-top: .4rem;
+    }
+    .btn-submit:hover, .btn-submit:focus {
+      background: var(--bark); transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(44,31,26,.2);
+      outline: 2px solid var(--espresso); outline-offset: 2px;
+    }
+    .form-success { display: none; text-align: center; padding: 2.5rem 1rem; }
+    .form-success .check {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--sage-dk));
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem;
+    }
+    .form-success .check svg { width: 28px; height: 28px; stroke: white; fill: none; }
+    .form-success h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--espresso); margin-bottom: .5rem; }
+    .form-success p { color: var(--muted); font-size: .95rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso); color: rgba(250,246,241,.5);
+      padding: 2rem 2.5rem; text-align: center; font-size: .83rem;
+    }
+    footer a { color: var(--blush); }
+    footer a:hover { color: var(--white); }
+    footer p + p { margin-top: .4rem; font-size: .74rem; }
+
+    /* ── PRICING ── */
+    #pricing { background: var(--ivory); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem; margin-top: 3rem;
+    }
+    .price-card {
+      background: var(--white); border: 1px solid var(--linen);
+      border-radius: var(--radius); padding: 2rem 1.6rem;
+      text-align: center; position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .price-card.featured {
+      background: linear-gradient(145deg, var(--espresso), var(--bark));
+      border-color: transparent;
+    }
+    .price-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: rgba(201,132,122,.35); }
+    .price-card.featured:hover { border-color: transparent; }
+    .price-card .badge {
+      display: inline-block; background: var(--rose); color: var(--white);
+      font-size: .68rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      padding: .2rem .75rem; border-radius: 50px; margin-bottom: 1rem;
+    }
+    .price-card .badge.sage { background: var(--sage-dk); }
+    .price-card h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+      color: var(--espresso); margin-bottom: .3rem;
+    }
+    .price-card.featured h3 { color: var(--blush); }
+    .price-card .desc { font-size: .88rem; color: var(--muted); margin-bottom: 1.4rem; min-height: 2.8rem; }
+    .price-card.featured .desc { color: rgba(232,196,184,.75); }
+    .price-card .amount {
+      font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+      font-weight: 600; color: var(--rose-dk); line-height: 1;
+    }
+    .price-card.featured .amount { color: var(--blush); }
+    .price-card .currency { font-size: 1.4rem; vertical-align: super; }
+    .price-card .note { font-size: .78rem; color: var(--muted); margin-top: .5rem; }
+    .price-card.featured .note { color: rgba(232,196,184,.6); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.4rem; }
+      .nav-links { display: none; flex-direction: column; gap: 1rem; }
+      .nav-links.open { display: flex; }
+      .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+      nav { flex-wrap: wrap; }
+      .nav-links { width: 100%; padding: 1rem 0 .5rem; border-top: 1px solid var(--linen); }
+      .hero-inner { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+      .hero-visual { display: none; }
+      .hero-actions { justify-content: center; }
+      .hero-sub { margin: 1rem auto 0; }
+      .why-grid, .locs-grid, .contact-grid { grid-template-columns: 1fr; }
+      .form-row, .stats-row, .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-logo">
+    <div class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 5C7 5 2.73 8.11 1 12.5 2.73 16.89 7 20 12 20s9.27-3.11 11-7.5C21.27 8.11 17 5 12 5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+    </div>
+    <div class="logo-words">
+      <strong>iOptique</strong>
+      <span>Cape Town Eye Care</span>
+    </div>
+  </div>
+
+  <button class="hamburger" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-links" id="nav-menu" role="list">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta nav-cta-desktop">Book Appointment</a>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-label="Welcome to Mbavhi Optometrist">
+  <div class="petal petal-1" aria-hidden="true"></div>
+  <div class="petal petal-2" aria-hidden="true"></div>
+  <div class="petal petal-3" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill">Proudly serving Cape Town</div>
+      <h1>See the world<br>with <em>clarity</em> &amp; care.</h1>
+      <p class="hero-sub">Gentle, professional eye care for the whole family across our Rylands Athlone and Delft practices.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          Book an Eye Test
+        </a>
+        <a href="tel:0730504467" class="btn-outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01L6.62 10.79z"/></svg>
+          073 050 4467
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-ring">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e8c4b8"/>
+              <stop offset="45%" stop-color="#c9847a"/>
+              <stop offset="100%" stop-color="#7a3d35"/>
+            </radialGradient>
+            <radialGradient id="pupil" cx="38%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#4a2a22"/>
+              <stop offset="100%" stop-color="#1a0e0b"/>
+            </radialGradient>
+            <radialGradient id="sclera" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#faf6f1"/>
+              <stop offset="100%" stop-color="#f0e4df"/>
+            </radialGradient>
+          </defs>
+          <path d="M18,100 Q100,28 182,100 Q100,172 18,100Z" fill="rgba(232,196,184,.1)" stroke="rgba(201,132,122,.4)" stroke-width="1.5"/>
+          <ellipse cx="100" cy="100" rx="66" ry="42" fill="url(#sclera)" opacity=".9"/>
+          <circle cx="100" cy="100" r="30" fill="url(#iris)"/>
+          <circle cx="100" cy="100" r="27" fill="none" stroke="rgba(160,92,84,.3)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="21" fill="none" stroke="rgba(232,196,184,.25)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="13" fill="url(#pupil)"/>
+          <circle cx="108" cy="91" r="5.5" fill="rgba(255,255,255,.7)"/>
+          <circle cx="91" cy="109" r="2.5" fill="rgba(255,255,255,.25)"/>
+          <line x1="56" y1="71" x2="49" y2="58" stroke="rgba(92,61,53,.45)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="76" y1="59" x2="74" y2="45" stroke="rgba(92,61,53,.45)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="100" y1="55" x2="100" y2="41" stroke="rgba(92,61,53,.45)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="124" y1="59" x2="126" y2="45" stroke="rgba(92,61,53,.45)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="144" y1="71" x2="151" y2="58" stroke="rgba(92,61,53,.45)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="52" cy="100" r="4" fill="rgba(138,171,150,.35)"/>
+          <circle cx="148" cy="100" r="4" fill="rgba(138,171,150,.35)"/>
+          <circle cx="100" cy="52" r="3" fill="rgba(201,132,122,.3)"/>
+          <circle cx="100" cy="148" r="3" fill="rgba(201,132,122,.3)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" aria-labelledby="svc-heading">
+  <div class="container">
+    <span class="sect-label">What we offer</span>
+    <h2 class="sect-title" id="svc-heading">Our Services</h2>
+    <p class="sect-sub">Comprehensive, compassionate eye care for every member of your family.</p>
+    <div class="services-grid">
+      <article class="svc-card">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5C7 5 2.73 8.11 1 12.5 2.73 16.89 7 20 12 20s9.27-3.11 11-7.5C21.27 8.11 17 5 12 5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></div>
+        <h3>Comprehensive Eye Tests</h3>
+        <p>Full examinations checking visual acuity, eye health, pressure and early signs of disease — for all ages.</p>
+      </article>
+      <article class="svc-card">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 100 10A5 5 0 0012 2zM12 14c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg></div>
+        <h3>Children's Eye Care</h3>
+        <p>Specialised paediatric tests to catch vision issues early — vital for school performance and development.</p>
+      </article>
+      <article class="svc-card">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div>
+        <h3>Prescription Glasses</h3>
+        <p>Wide range of frames and lenses — single vision, bifocal and progressive — at accessible prices.</p>
+      </article>
+      <article class="svc-card">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg></div>
+        <h3>Contact Lenses</h3>
+        <p>Fitting and supply of daily, monthly, toric and multifocal lenses from trusted brands.</p>
+      </article>
+      <article class="svc-card">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg></div>
+        <h3>Medical Aid Claims</h3>
+        <p>We are registered with major medical aids and help you navigate your benefits and claims with ease.</p>
+      </article>
+      <article class="svc-card">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4a3 3 0 110 6 3 3 0 010-6zm0 14.2a7.2 7.2 0 01-6-3.22V14a3 3 0 013-3h6a3 3 0 013 3v1.98A7.2 7.2 0 0112 19.2z"/></svg></div>
+        <h3>Eye Disease Screening</h3>
+        <p>Early detection for glaucoma, cataracts, macular degeneration, diabetic retinopathy and more.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" aria-labelledby="pricing-heading">
+  <div class="container">
+    <span class="sect-label">Transparent pricing</span>
+    <h2 class="sect-title" id="pricing-heading">Our Pricing</h2>
+    <p class="sect-sub">Clear, upfront pricing with no hidden costs. Medical aid claims assisted where applicable.</p>
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="badge sage">Eye Health</div>
+        <h3>Eye Test Only</h3>
+        <p class="desc">Full comprehensive eye examination</p>
+        <div class="amount"><span class="currency">R</span>300</div>
+        <p class="note">Per patient · All ages</p>
+      </div>
+
+      <div class="price-card">
+        <div class="badge">Lenses</div>
+        <h3>Single Vision</h3>
+        <p class="desc">Single focal point — distance or reading</p>
+        <div class="amount"><span class="currency">R</span>999</div>
+        <p class="note">Includes standard lenses &amp; fitting</p>
+      </div>
+
+      <div class="price-card featured">
+        <div class="badge">Popular</div>
+        <h3>Bifocals</h3>
+        <p class="desc">Two focal zones — distance &amp; near vision</p>
+        <div class="amount"><span class="currency">R</span>1 850</div>
+        <p class="note">Includes lenses, frames &amp; fitting</p>
+      </div>
+
+      <div class="price-card">
+        <div class="badge">Premium</div>
+        <h3>Multifocal</h3>
+        <p class="desc">Progressive lenses for seamless vision at all distances</p>
+        <div class="amount"><span class="currency">R</span>2 300</div>
+        <p class="note">Includes lenses, frames &amp; fitting</p>
+      </div>
+
+    </div>
+    <p style="margin-top:1.8rem; font-size:.88rem; color:var(--muted); text-align:center;">
+      * Prices are indicative. Final cost may vary based on frame selection and lens type. Medical aid benefits may apply.
+    </p>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <span class="sect-label">Why choose us</span>
+        <h2 class="sect-title" id="why-heading">Eye care with heart.</h2>
+        <p class="sect-sub">We combine clinical expertise with genuine warmth — because every patient deserves to feel seen.</p>
+        <div class="why-list" style="margin-top:2rem">
+          <div class="why-item">
+            <div class="why-dot" aria-hidden="true"></div>
+            <div><h4>HPCSA Registered Optometrist</h4><p>Fully qualified and registered with the Health Professions Council of South Africa.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-dot" aria-hidden="true"></div>
+            <div><h4>Two Community Locations</h4><p>Serving Rylands Athlone and Delft so quality eye care is always close to home.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-dot" aria-hidden="true"></div>
+            <div><h4>Affordable &amp; Transparent</h4><p>Fair, upfront pricing with medical aid claims assistance for qualifying patients.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-dot" aria-hidden="true"></div>
+            <div><h4>Family-Centred Care</h4><p>From toddlers to grandparents — a welcoming space for the whole family's eye health journey.</p></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="why-panel">
+          <blockquote>
+            "Good vision is fundamental to a good life. We are here to make sure every patient leaves seeing the world more clearly."
+            <cite>— iOptique</cite>
+          </blockquote>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><strong>2</strong><span>Locations</span></div>
+          <div class="stat-box"><strong>∞</strong><span>Care given</span></div>
+          <div class="stat-box"><strong>100%</strong><span>Dedicated</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations" aria-labelledby="loc-heading">
+  <div class="container">
+    <span class="sect-label">Find us</span>
+    <h2 class="sect-title" id="loc-heading">Our Locations</h2>
+    <p class="sect-sub">Visit us at either of our two Cape Town practices — both welcoming walk-ins.</p>
+    <div class="locs-grid">
+      <div class="loc-card">
+        <div class="loc-map" aria-label="Map showing Rylands Athlone">
+          <iframe src="https://maps.google.com/maps?q=Rylands+Estate+Klipfontein+Rd+Athlone+Cape+Town+7764&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Rylands Athlone map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="loc-info">
+          <h3>Rylands Athlone</h3>
+          <p>Cnr Klipfontein &amp; Muton Rd, Rylands Estate, Athlone, Cape Town, 7764</p>
+          <div class="loc-tag">📍 Athlone Branch</div>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-map" aria-label="Map showing Delft">
+          <iframe src="https://maps.google.com/maps?q=269+Delft+Main+Road+Delft+Cape+Town&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Delft map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="loc-info">
+          <h3>Delft</h3>
+          <p>269 Delft Main Road, Delft, Cape Town, Western Cape</p>
+          <div class="loc-tag">📍 Delft Branch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <span class="sect-label">Get in touch</span>
+    <h2 class="sect-title" id="contact-heading">Book an Appointment</h2>
+    <p class="sect-sub">Reach us directly or fill in the form and we'll get back to you promptly.</p>
+    <div class="contact-grid">
+      <div class="contact-details">
+        <div class="c-item">
+          <div class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01L6.62 10.79z"/></svg></div>
+          <div><strong>Phone</strong><a href="tel:0730504467">073 050 4467</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div><strong>Email</strong><a href="mailto:oriwanganae@gmail.com">oriwanganae@gmail.com</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div><strong>Locations</strong><span>Rylands Athlone, Cape Town<br>Delft, Cape Town</span></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg></div>
+          <div><strong>Hours</strong><span>Mon – Fri: 8:00 AM – 5:00 PM<br>Saturday: 8:00 AM – 1:00 PM<br>Sunday: Closed</span></div>
+        </div>
+        <a href="https://wa.me/27730504467?text=Hi%2C%20I%20would%20like%20to%20book%20an%20eye%20test%20at%20iOptique." class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.107 1.518 5.836L.057 23.177a.5.5 0 00.614.634l5.44-1.427A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.943 9.943 0 01-5.099-1.4l-.36-.214-3.733.98.998-3.64-.236-.376A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <div class="c-form-card">
+        <h3>Request an Appointment</h3>
+        <div id="form-success" class="form-success" role="alert" aria-live="polite">
+          <div class="check">
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h4>Request Received!</h4>
+          <p>We'll be in touch soon to confirm your appointment. Thank you!</p>
+        </div>
+        <form id="booking-form" novalidate aria-label="Appointment booking form">
+          <div class="form-row">
+            <div class="fg"><label for="fname">First Name *</label><input type="text" id="fname" name="fname" placeholder="First name" required autocomplete="given-name"/></div>
+            <div class="fg"><label for="lname">Last Name *</label><input type="text" id="lname" name="lname" placeholder="Last name" required autocomplete="family-name"/></div>
+          </div>
+          <div class="fg"><label for="phone">Phone Number *</label><input type="tel" id="phone" name="phone" placeholder="e.g. 082 000 0000" required autocomplete="tel"/></div>
+          <div class="fg"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email"/></div>
+          <div class="fg">
+            <label for="branch">Preferred Branch *</label>
+            <select id="branch" name="branch" required>
+              <option value="" disabled selected>Select a branch</option>
+              <option value="rylands">Rylands Athlone</option>
+              <option value="delft">Delft</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="service">Service Required</label>
+            <select id="service" name="service">
+              <option value="" disabled selected>Select a service</option>
+              <option>Comprehensive Eye Test</option>
+              <option>Children's Eye Test</option>
+              <option>Contact Lens Fitting</option>
+              <option>Glasses / Frames</option>
+              <option>Eye Disease Screening</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label for="message">Additional Notes</label><textarea id="message" name="message" placeholder="Anything we should know beforehand…"></textarea></div>
+          <button type="submit" class="btn-submit">Send Appointment Request →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="yr"></span> iOptique &nbsp;·&nbsp; Rylands Athlone &amp; Delft, Cape Town &nbsp;·&nbsp; <a href="tel:0730504467">073 050 4467</a> &nbsp;·&nbsp; <a href="mailto:oriwanganae@gmail.com">oriwanganae@gmail.com</a></p>
+  <p>Registered with the Health Professions Council of South Africa (HPCSA)</p>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const btn  = document.querySelector('.hamburger');
+  const menu = document.getElementById('nav-menu');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu.classList.toggle('open', !open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    btn.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('open');
+  }));
+  const form    = document.getElementById('booking-form');
+  const success = document.getElementById('form-success');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const fd   = new FormData(form);
+    const body = encodeURIComponent(
+      `Appointment Request\n\nName: ${fd.get('fname')} ${fd.get('lname')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')||'N/A'}\nBranch: ${fd.get('branch')}\nService: ${fd.get('service')||'N/A'}\nNotes: ${fd.get('message')||'N/A'}`
+    );
+    window.location.href = `mailto:oriwanganae@gmail.com?subject=Appointment%20Request%20%E2%80%93%20iOptique&body=${body}`;
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+</script>
+</body>
+</html>
